@@ -15,7 +15,7 @@ Currently the package supports four compiler suites: PGI, Intel, IBM and GNU. So
 as needed. If you wish to share more examples or to request or contribute in support for other compilers, please write to dmitry@sdsc.edu. If you give us an account on your system we will work with you to customize the installation.
 
 |     **Argument**   | **Notes** | **Description** |     **Example**              |
-|:-------------------|:----------|:----------------|:-----------------------------|
+|-------------------|----------|----------------|-----------------------------|
 | --prefix=PREFIX | Mandatory for users without access to /usr/local | This argument will install p3dfft to PREFIX when you run make install. By default, configure will install to /usr/local | prefix=$HOME/local/ |
 | --enable-gnu, --enable-ibm, --enable-intel, --enable-pgi, --enable-cray | Mandatory | These arguments will prepare p3dfft to be built by a specific compiler. You must only choose one option. | --enable-pgi |
 | --enable-fftw, --enable-essl | Mandatory | These arguments will prepare p3dfft to be used with either the FFTW or ESSL library. You must only choose one option. | --enable-fftw |
@@ -40,7 +40,7 @@ as needed. If you wish to share more examples or to request or contribute in sup
 
 # Compiling on Gordon/Trestles (SDSC)
 | **Compiler** | **Modules** | **Arguments** |
-|:-------------|:------------|:--------------|
+|-------------|------------|--------------|
 | PGI          | pgi, fftw, mvapich2\_ib | ./configure --enable-pgi --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
 | Intel        | intel, fftw, mvapich2\_ib | ./configure --enable-intel --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc|
 | GNU          | gnu, fftw, mvapich2\_ib | ./configure --enable-intel --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
@@ -48,24 +48,24 @@ as needed. If you wish to share more examples or to request or contribute in sup
 
 # Compiling on Triton (SDSC)
 | **Compiler** | **Modules** | **Arguments** |
-|:-------------|:------------|:--------------|
+|-------------|------------|--------------|
 | PGI          | pgi, fftw, mpi | ./configure --enable-pgi --enable-fftw --with-fftw="$FFTWHOME" FCFLAGS="-fastsse -tp barcelona-64 -Mpreprocess" CFLAGS="-fastsse -tp barcelona-64" LDFLAGS="-lmpi\_f90 -lmpi\_f77 -lmyriexpress" |
 | Intel        | intel, fftw, mpi | ./configure --enable-intel --enable-fftw --with-fftw="$FFTWHOME" FCFLAGS="-O3 -xW -132 -fpp" CFLAGS="-O3 -xW" LDFLAGS="-lmpi\_f90 -lmpi\_f77 -lmyriexpress -limf" |
 | GNU          | gnu, fftw, mpi | ./configure --enable-gnu --enable-fftw --with-fftw="$FFTWHOME" LDFLAGS="-lmpi\_f90 -lmpi\_f77" |
 
 # Compiling on IBM Power7
 | **Compiler** | **Modules** | **Arguments** |
-|:-------------|:------------|:--------------|
+|-------------|------------|--------------|
 | mpfort       | essl        | ./configure FC=mpfort FCFLAGS="-qcclines -qarch=pwr7 -qstrict -qnosave -qtune=pwr7 -qhot -qsimd=auto -qcache=auto -qsmp=omp -qthreaded -O3 -q64 -qfloat=hsflt:fltint" CC=mpcc CFLAGS="-q64 -DNUS\_XCOMP" CPP=/usr/bin/cpp --enable-essl --enable-ibm --host="bd-login" |
 
 # Compiling on Stampede (TACC)
 | **Compiler** | **Modules** | **Arguments** |
-|:-------------|:------------|:--------------|
+|-------------|------------|--------------|
 | Intel        | fftw3       | ./configure --enable-fftw --enable-intel --with-fftw=$TACC\_FFTW3\_DIR FC=mpif90 CC=mpicc|
 
 # Compiling on Hopper (NERSC)
 | **Compiler** | **Modules** | **Arguments** |
-|:-------------|:------------|:--------------|
+|-------------|------------|--------------|
 | PGI          | PrgEnv-pgi, fftw | ./configure --enable-pgi --enable-fftw --with-fftw=$FFTW\_DIR/.. FC=ftn CC=cc |
 | Intel        | PrgEnv-intel, fftw| ./configure --enable-intel --enable-fftw --with-fftw=$FFTW\_DIR/.. FC=ftn CC=cc|
 | GNU          | PrgEnv-gnu, fftw | ./configure --enable-gnu --enable-fftw --with-fftw=$FFTW\_DIR/.. FC=ftn CC=cc|
@@ -73,11 +73,11 @@ as needed. If you wish to share more examples or to request or contribute in sup
 
 # Compiling on Blacklight (PSC)
 | **Compiler** | **Modules** | **Arguments** |
-|:-------------|:------------|:--------------|
+|-------------|------------|--------------|
 | Intel        | fftw        | ./configure --enable-fftw --enable-intel --with-fftw=$FFTW\_LIB/.. CC=icc FC=ifort FCFLAGS=-lmpi|
 
 # Compiling on Mira/Cetus/Vesta (ALCF)
 | **Compiler** | **Arguments** |
-|:-------------|:--------------|
+|-------------|------------|
 | IBM XL       | ./configure --enable-ibm --enable-essl --with-essl=/soft/libraries/essl/current FC=mpixlf90\_r CC=mpixlc\_r|
 | GNU          | ./configure --enable-gnu --enable-fftw --with-fftw=/soft/libraries/alcf/current/{xl,gcc}/FFTW3 FC=mpif90 CC=mpicc|
