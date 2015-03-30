@@ -45,6 +45,7 @@ Below are the main features of P3DFFT v. 2.7.1:
 The following is a directory listing for what you should find int he p3dfft package:
 
 **Table 1:** Directory structure of p3dfft package
+
 | **Directory** | **Description** |
 |:--------------|:----------------|
 | _toplevel_    | The configure script is located here. Running the configure script is essential for properly building p3dfft. Please refer to section 2 of this guide for more information. |
