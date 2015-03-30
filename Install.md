@@ -16,7 +16,7 @@ as needed. If you wish to share more examples or to request or contribute in sup
 
 |     **Argument**   | **Notes** | **Description** |     **Example**              |
 |-----------------|----------------------------------------|----------------|--------------------------|
-| --prefix=PREFIX | Mandatory for users without access to /usr/local | This argument will install p3dfft to PREFIX when you run make install. By default, configure will install to /usr/local | 
+| --prefix=PREFIX | Mandatory for users without access to /usr/local | This argument will install p3dfft to PREFIX when you run make install. By default, configure will install to /usr/local | \
 --prefix=$HOME/local/ |
 | --enable-gnu, --enable-ibm, --enable-intel, --enable-pgi, --enable-cray | Mandatory | These arguments will prepare p3dfft to be built by a specific compiler. You must only choose one option. | --enable-pgi |
 | --enable-fftw, --enable-essl | Mandatory | These arguments will prepare p3dfft to be used with either the FFTW or ESSL library. You must only choose one option. | --enable-fftw |
