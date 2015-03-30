@@ -58,6 +58,7 @@ The following is a directory listing for what you should find int he p3dfft pack
 In addition to the library itself, the package includes several sample programs to illustrate how to use p3dfft. These sample programs can be found in the sample/ directory:
 
 **Table 2:** Filename and description of samples
+
 | **Source filename** | **Binary filename** | **Description** |
 |:--------------------|:--------------------|:----------------|
 | driver\_inverse.c, driver\_inverse.F90 | test\_inverse\_c.x, test\_inverse\_f.x | This program initializes a 3D array of complex numbers with a 3D sine/cosine wave, then performs inverse FFT transform, and checks that the results are correct. This sample program also demonstrates how to work with complex arrays in wavenumber space, declared as real. |
@@ -76,6 +77,7 @@ _$ ./configure --enable-pgi --enable-fftw --with-fftw=/usr/local/fftw/ LDFLAGS=�
 The above will prepare p3dfft to be compiled by the PGI compiler with FFTW support. There are more arguments included in the configure script that will allow you to customize p3dfft to your requirements:
 
 **Table 3:** Arguments of configure script
+
 | **Argument** | **Notes** | **Description** | **Example** |
 |:-------------|:----------|:----------------|:------------|
 | --prefix=PREFIX | Mandatory for users without access to /usr/local | This argument will install p3dfft to PREFIX when you run make install. By default, configure will install to /usr/local | --prefix=$HOME/local/ |
@@ -123,6 +125,7 @@ Before using the library it is necessary to call an initialization routine 'p3df
 **Usage:** _p3dfft\_setup(proc\_dims,nx,ny,nz,mpi\_comm\_in,nx\_cut,ny\_cut,nz\_cut,overwrite,memsize)_
 
 **Table 4:** Arguments of p3dfft\_setup
+
 | **Argument** | **Intent** | **Description** |
 |:-------------|:-----------|:----------------|
 | _proc\_dims_ | Input      | An array of two integers, specifying how the processor grid should be decomposed. Either 1D or 2D decomposition can be specified. For example, when running on 12 processors, (4,3) or (2,6) can be specified as proc\_dims to indicate a 2D decomposition, or (1,12) can be specified for 1D decomposition. proc\_dims values are used to initialize P1 and P2. |
@@ -139,6 +142,7 @@ The p3dfft\_setup routine sets up the two-dimensional (2D) array decomposition. 
 A block decomposition is defined by dimensions of the local portion of the array contained within each task, as well as the beginning and ending indices for each dimension defining the array’s location within the global array. This information is returned by p3dfft\_get\_dims routine which should be called before setting up the data structures of your program (see sample/ subdirectory for example programs).
 
 **Figure 1:** An example of 2D block( a.k.a. pencils) decomposition of a 3D grid.
+
 <p />![http://www.sdsc.edu/us/resources/p3dfft/blocks.jpg](http://www.sdsc.edu/us/resources/p3dfft/blocks.jpg)
 
 In P3DFFT, the decompositions of the output and input arrays, while both being two-dimensional, differ from each other. The reason for this is as follows. In 3D Fourier Transform it is necessary to transpose the data a few times (two times for two-dimensional decomposition) in order to rearrange the data so as to always perform one-dimensional FFT on data local in memory of each processing element. It would be possible to transpose the data back to the original form after the 3D transform is done, however it often makes sense to save significant time by forgoing this final transpose. All the user has to do is to operate on the output array while keeping in mind that the data are in a transposed form. The backward (complex-to-real) transform takes the array in a transposed form and produces a real array in the original form. The rest of this section clarifies exactly the original and transposed form of the arrays.
@@ -164,6 +168,7 @@ It should be clear that the user’s choice of P1 and P2 can make a difference o
 Note: the two array types are distributed among processors in a different way from each other, but this does not automatically imply anything about the ordering of the elements in memory. Memory layout of the original (ip=1) array uses the “Fortran” ordering. For example, for an array A(lx,ly,lz) the index corresponding to lx runs fastest. Memory layout for the transposed (ip=2) array type depends on how the P3DFFT library was built. By default, it preserves the ordering of the real array, i.e. (X,Y,Z). However, in many cases it is advisable to have Z dimension contiguous, i.e. a memory layout (Z,Y,X). This can speed up some computations in the wavenumber space by improving cache utilization through spatial locality in Z, and also often results in better performance of P3DFFT transforms themselves. The (Z,Y,X) layout can be triggered by building the library with –DSTRIDE1 preprocessor flag in the makefile. For more information, see performance section below.
 
 **Table 6.** Mapping of the data array onto processor grid and memory layout
+
 | |**Physical space** | Fourier space |
 |:|:------------------|:--------------|
 |STRIDE1 defined | N<sub>x</sub> , N<sub>y</sub>/M<sub>1</sub> , N<sub>z</sub>/M<sub>2</sub>| N<sub>z</sub> , N<sub>y</sub>/M<sub>2</sub> ,(N<sub>x</sub>+2)/(2M<sub>1</sub>) |
@@ -180,6 +185,7 @@ p3dfft\_ftran\_r2c(IN,OUT,op)
 The input IN is an array of real numbers with dimensions defined by array type with ip=1 (see Table 2 above), with X dimension contained entirely within each task, and Y and Z dimensions distributed among P1 and P2 tasks correspondingly. The output OUT is an array of complex numbers with dimensions defined by array type with ip=2, i.e. Z dimension contained entirely, and X and Y dimensions distributed among P1 and P2 tasks respectively. The op argument is a 3- letter character string indicating the type of transform desired. Currently only Fourier transforms are supported in X and Y (denoted by symbol f) and the following transforms in Z:
 
 **Table 7.** Suuported types of transforms in Z
+
 | t or f | Fourier Transform|
 |:-------|:-----------------|
 | c      | Cosine Transform |
