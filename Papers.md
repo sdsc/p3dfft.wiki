@@ -1,4 +1,4 @@
-D. Pekurovsky, "P3DFFT: A FRAMEWORK FOR PARALLEL COMPUTATIONS OF FOURIER TRANSFORMS IN THREE DIMENSIONS", SIAM Journal for Scientific Computing, v. **34**, n. 4, pp. C192-C209 (2012).
+  * [P3DFFT: A FRAMEWORK FOR PARALLEL COMPUTATIONS OF FOURIER TRANSFORMS IN THREE DIMENSIONS](http://epubs.siam.org/doi/pdf/10.1137/11082748X)
   * [XSEDE'13 abstract](http://p3dfft.googlecode.com/svn/docs/XSEDE13_abstract.doc), July 2013.
   * [XSEDE ECSS symposium presentation](http://p3dfft.googlecode.com/svn/docs/P3DFFT_XSEDE_symposium2012.ppt), June 2012.
   * [Supercomputing'08 poster presentation](http://p3dfft.googlecode.com/svn/docs/SC08_poster.ppt)
