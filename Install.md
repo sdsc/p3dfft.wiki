@@ -38,32 +38,19 @@ as needed. If you wish to share more examples or to request or contribute in sup
 | CFLAGS="<C compiler flags>" | Optional, recommended | C compiler flags | CFLAGS="-fastsse" |
 | LDFLAGS="<linker flags>" | Mandatory (depending on platform) | Linker flags    | LDFLAGS=-lmpi\_f90 -lmpi\_f77" |
 
-# Compiling on Gordon/Trestles (SDSC)
+# Compiling on Gordon/Comet (SDSC)
 | **Compiler** | **Modules** | **Arguments** |
 |-------------|------------|--------------|
 | PGI          | pgi, fftw, mvapich2\_ib | ./configure --enable-pgi --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
 | Intel        | intel, fftw, mvapich2\_ib | ./configure --enable-intel --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc|
 | GNU          | gnu, fftw, mvapich2\_ib | ./configure --enable-intel --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
 
-
-# Compiling on Triton (SDSC)
-| **Compiler** | **Modules** | **Arguments** |
-|-------------|------------|--------------|
-| PGI          | pgi, fftw, mpi | ./configure --enable-pgi --enable-fftw --with-fftw="$FFTWHOME" FCFLAGS="-fastsse -tp barcelona-64 -Mpreprocess" CFLAGS="-fastsse -tp barcelona-64" LDFLAGS="-lmpi\_f90 -lmpi\_f77 -lmyriexpress" |
-| Intel        | intel, fftw, mpi | ./configure --enable-intel --enable-fftw --with-fftw="$FFTWHOME" FCFLAGS="-O3 -xW -132 -fpp" CFLAGS="-O3 -xW" LDFLAGS="-lmpi\_f90 -lmpi\_f77 -lmyriexpress -limf" |
-| GNU          | gnu, fftw, mpi | ./configure --enable-gnu --enable-fftw --with-fftw="$FFTWHOME" LDFLAGS="-lmpi\_f90 -lmpi\_f77" |
-
-# Compiling on IBM Power7
-| **Compiler** | **Modules** | **Arguments** |
-|-------------|------------|--------------|
-| mpfort       | essl        | ./configure FC=mpfort FCFLAGS="-qcclines -qarch=pwr7 -qstrict -qnosave -qtune=pwr7 -qhot -qsimd=auto -qcache=auto -qsmp=omp -qthreaded -O3 -q64 -qfloat=hsflt:fltint" CC=mpcc CFLAGS="-q64 -DNUS\_XCOMP" CPP=/usr/bin/cpp --enable-essl --enable-ibm --host="bd-login" |
-
 # Compiling on Stampede (TACC)
 | **Compiler** | **Modules** | **Arguments** |
 |-------------|------------|--------------|
 | Intel        | fftw3       | ./configure --enable-fftw --enable-intel --with-fftw=$TACC\_FFTW3\_DIR FC=mpif90 CC=mpicc|
 
-# Compiling on Hopper (NERSC)
+# Compiling on NERSC platforms (Cori, Edison)
 | **Compiler** | **Modules** | **Arguments** |
 |-------------|------------|--------------|
 | PGI          | PrgEnv-pgi, fftw | ./configure --enable-pgi --enable-fftw --with-fftw=$FFTW\_DIR/.. FC=ftn CC=cc |
