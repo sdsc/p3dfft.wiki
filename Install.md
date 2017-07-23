@@ -43,7 +43,7 @@ as needed. If you wish to share more examples or to request or contribute in sup
 |-------------|------------|--------------|
 | PGI          | pgi, fftw, mvapich2\_ib | ./configure --enable-pgi --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
 | Intel        | intel, fftw, mvapich2\_ib | ./configure --enable-intel --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc|
-| GNU          | gnu, fftw, mvapich2\_ib | ./configure --enable-intel --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
+| GNU          | gnu, fftw, mvapich2\_ib | ./configure --enable-gnu --enable-fftw --with-fftw=$FFTWHOME FC=mpif90 CC=mpicc |
 
 # Compiling on Stampede (TACC)
 | **Compiler** | **Modules** | **Arguments** |
